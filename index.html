@@ -1,0 +1,835 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Planificación Académica – Desarrollo de Software</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+</head>
+
+<body>
+
+<nav class="navbar navbar-dark bg-primary sticky-top">
+  <div class="container-fluid">
+    <span class="navbar-brand">📘 Planificación Académica – Desarrollo de Software</span>
+    <div class="d-flex gap-2">
+      <button class="btn btn-light btn-sm" onclick="window.print()">🖨 Exportar PDF</button>
+      <button class="btn btn-warning btn-sm" onclick="exportarJSON()">⬇ Exportar JSON</button>
+      <label class="btn btn-success btn-sm mb-0">
+        ⬆ Importar JSON <input type="file" id="importFile" accept="application/json" hidden>
+      </label>
+    </div>
+  </div>
+</nav>
+
+<div class="container my-4">
+
+<!-- SELECTOR -->
+<div class="btn-group w-100 mb-4">
+  <button class="btn btn-outline-primary" onclick="mostrar('semanal')">📅 Planificación Semanal</button>
+  <button class="btn btn-outline-primary" onclick="mostrar('q1')">📘 Quimestral Q1</button>
+  <button class="btn btn-outline-primary" onclick="mostrar('q2')">📗 Quimestral Q2</button>
+</div>
+
+<!-- ALERTA GUARDADO -->
+<div class="alert alert-success d-none" id="alertGuardado">
+  ✅ Cambios guardados correctamente
+</div>
+
+<!-- ===================================================== -->
+<!-- =============== PLANIFICACIÓN SEMANAL =============== -->
+<!-- ===================================================== -->
+<section id="semanal" class="planificacion">
+
+  <div class="card p-4 mb-4">
+    <h2 contenteditable="true" data-key="titulo">PLANIFICACIÓN SEMANAL COMPLETA (DETALLADA)</h2>
+    <p contenteditable="true" data-key="subtitulo">Bachillerato Técnico – Desarrollo de Software | Región Costa – Jornada Matutina</p>
+    <p class="mb-0">
+      <b>Autor:</b>
+      <span contenteditable="true" data-key="autor">Erick Abad Monserrate</span> –
+      <span contenteditable="true" data-key="rol">Desarrollador Web</span>
+    </p>
+  </div>
+
+  <div class="card p-4 mb-4">
+    <h4>1. Fundamentación</h4>
+    <div class="editor" contenteditable="true" data-key="fundamentacion">
+      La planificación semanal se estructura considerando el currículo del Bachillerato Técnico en Desarrollo de Software
+      del Ministerio de Educación del Ecuador. Organiza el trabajo diario del estudiante equilibrando teoría y práctica,
+      fomentando el aprendizaje significativo, el pensamiento lógico, la resolución de problemas y el trabajo colaborativo.
+      Se prioriza el laboratorio, proyectos cortos y evidencias reales del aprendizaje.
+    </div>
+  </div>
+
+  <div class="card p-4 mb-4">
+    <h4>2. Contexto de la jornada educativa – Región Costa</h4>
+    <div class="editor" contenteditable="true" data-key="contexto">
+      La jornada matutina en la región Costa se desarrolla generalmente entre las 07h00 y 13h30, con periodos pedagógicos
+      aproximados de 40 minutos. Por clima y concentración, se recomienda alternar explicación breve + práctica guiada,
+      pausas activas y trabajo colaborativo. Esto sostiene el rendimiento y evita sobrecarga cognitiva.
+    </div>
+  </div>
+
+  <div class="card p-4 mb-4">
+    <h4>3. Distribución semanal total (periodos)</h4>
+    <div class="small-help mb-2">Editable: ajusta periodos según tu institución.</div>
+    <div class="table-responsive">
+      <table class="table table-bordered align-middle" data-table="semanal_total">
+        <thead class="table-light">
+          <tr>
+            <th>Área</th>
+            <th>Periodos / semana</th>
+            <th>Observación</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td contenteditable="true">Tronco común</td>
+            <td contenteditable="true">14 – 16</td>
+            <td contenteditable="true">Lengua, Matemática, Ciencias, etc.</td>
+          </tr>
+          <tr>
+            <td contenteditable="true">Formación técnica</td>
+            <td contenteditable="true">21</td>
+            <td contenteditable="true">Módulos técnicos de Desarrollo de Software.</td>
+          </tr>
+          <tr>
+            <td contenteditable="true">Tutoría / Proyecto</td>
+            <td contenteditable="true">2 – 3</td>
+            <td contenteditable="true">Seguimiento, ABP y refuerzo.</td>
+          </tr>
+          <tr class="table-light">
+            <td contenteditable="true"><b>TOTAL</b></td>
+            <td contenteditable="true"><b>37 – 40</b></td>
+            <td contenteditable="true">Semana completa jornada matutina.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+      <button class="btn btn-outline-primary btn-sm" onclick="addRow('semanal_total')">+ Fila</button>
+      <button class="btn btn-outline-danger btn-sm" onclick="removeLastRow('semanal_total')">- Quitar última</button>
+    </div>
+  </div>
+
+  <div class="card p-4 mb-4">
+    <h4>4. Distribución semanal de la formación técnica (por días)</h4>
+    <div class="table-responsive">
+      <table class="table table-bordered align-middle" data-table="semanal_dias">
+        <thead class="table-light">
+          <tr>
+            <th>Día</th>
+            <th>Enfoque técnico</th>
+            <th>Producto/resultado del día</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td contenteditable="true">Lunes</td>
+            <td contenteditable="true">Fundamentos TIC (3) + Pensamiento Computacional (2)</td>
+            <td contenteditable="true">Mapa conceptual + algoritmo en pseudocódigo.</td>
+          </tr>
+          <tr>
+            <td contenteditable="true">Martes</td>
+            <td contenteditable="true">Programación Estructurada (3)</td>
+            <td contenteditable="true">Ejercicios con condicionales y ciclos.</td>
+          </tr>
+          <tr>
+            <td contenteditable="true">Miércoles</td>
+            <td contenteditable="true">Fundamentos TIC (2) + Ética Digital (1)</td>
+            <td contenteditable="true">Caso de ciudadanía digital + checklist de seguridad.</td>
+          </tr>
+          <tr>
+            <td contenteditable="true">Jueves</td>
+            <td contenteditable="true">Pensamiento Computacional (3)</td>
+            <td contenteditable="true">Flujograma + tabla entrada/salida (validación).</td>
+          </tr>
+          <tr>
+            <td contenteditable="true">Viernes</td>
+            <td contenteditable="true">Programación Estructurada (3) + Proyecto</td>
+            <td contenteditable="true">Mini-proyecto semanal documentado.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+      <button class="btn btn-outline-primary btn-sm" onclick="addRow('semanal_dias')">+ Fila</button>
+      <button class="btn btn-outline-danger btn-sm" onclick="removeLastRow('semanal_dias')">- Quitar última</button>
+    </div>
+  </div>
+
+  <div class="card p-4 mb-4">
+    <h4>5. Estructura de un día tipo (modelo Costa)</h4>
+    <div class="editor mb-3" contenteditable="true" data-key="dia_tipo_explicacion">
+      Se alternan bloques de activación, explicación breve, práctica guiada, práctica autónoma y cierre con evidencia.
+      Esto sostiene la atención, promueve hábitos técnicos y asegura evidencias medibles.
+    </div>
+    <div class="table-responsive">
+      <table class="table table-bordered align-middle" data-table="dia_tipo">
+        <thead class="table-light">
+          <tr>
+            <th>Bloque</th>
+            <th>Propósito</th>
+            <th>Ejemplo de actividad</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td contenteditable="true">Inicio</td>
+            <td contenteditable="true">Activación + objetivo del día</td>
+            <td contenteditable="true">Reto corto (5–10 min) / pregunta guía.</td>
+          </tr>
+          <tr>
+            <td contenteditable="true">Concepto</td>
+            <td contenteditable="true">Explicación breve</td>
+            <td contenteditable="true">Demostración guiada / ejemplo.</td>
+          </tr>
+          <tr>
+            <td contenteditable="true">Práctica guiada</td>
+            <td contenteditable="true">Aplicación inmediata</td>
+            <td contenteditable="true">Ejercicios con acompañamiento.</td>
+          </tr>
+          <tr>
+            <td contenteditable="true">Receso</td>
+            <td contenteditable="true">Descanso</td>
+            <td contenteditable="true">Pausa activa / hidratación.</td>
+          </tr>
+          <tr>
+            <td contenteditable="true">Práctica autónoma</td>
+            <td contenteditable="true">Consolidación</td>
+            <td contenteditable="true">Caso con rúbrica / solución individual.</td>
+          </tr>
+          <tr>
+            <td contenteditable="true">Cierre</td>
+            <td contenteditable="true">Evidencia + reflexión</td>
+            <td contenteditable="true">Checklist + retroalimentación rápida.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+      <button class="btn btn-outline-primary btn-sm" onclick="addRow('dia_tipo')">+ Fila</button>
+      <button class="btn btn-outline-danger btn-sm" onclick="removeLastRow('dia_tipo')">- Quitar última</button>
+    </div>
+  </div>
+
+  <div class="card p-4 mb-4">
+    <h4>6. Contenidos, actividades y evidencias (microplanificación por módulo)</h4>
+    <div class="small-help mb-2">Cada módulo se puede duplicar, editar o eliminar. Esto sirve para adaptar a otras instituciones.</div>
+
+    <div id="modulesSemanal">
+      <!-- MÓDULO 1 -->
+      <div class="card p-3 mb-3 module" data-module>
+        <div class="d-flex justify-content-between align-items-start gap-2">
+          <div class="w-100">
+            <div class="fw-bold" contenteditable="true" data-mkey="nombre">Fundamentos de las TIC</div>
+            <div class="small-help" contenteditable="true" data-mkey="ra">
+              RA: Analizar la evolución de las TIC e identificar hardware, software, sistemas operativos y redes básicas en contextos reales.
+            </div>
+          </div>
+          <div class="d-flex gap-2 no-print">
+            <button class="btn btn-sm btn-outline-primary" onclick="duplicateModule(this)">Duplicar</button>
+            <button class="btn btn-sm btn-outline-danger" onclick="deleteModule(this)">Eliminar</button>
+          </div>
+        </div>
+        <hr class="my-2">
+        <div class="row g-3">
+          <div class="col-md-4">
+            <div class="fw-semibold">Contenidos</div>
+            <div class="editor" contenteditable="true" data-mkey="contenidos">
+• Evolución TIC y generaciones
+• Hardware vs software
+• Sistemas operativos (archivos, configuración)
+• Redes (LAN/WAN/WLAN) y dispositivos
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="fw-semibold">Actividades</div>
+            <div class="editor" contenteditable="true" data-mkey="actividades">
+• Línea de tiempo tecnológica (equipos)
+• Identificación de componentes (ficha técnica)
+• Práctica: organización de archivos y carpetas
+• Mapa de red del laboratorio (router/switch/AP)
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="fw-semibold">Evidencias</div>
+            <div class="editor" contenteditable="true" data-mkey="evidencias">
+• Línea de tiempo + reflexión
+• Checklist de componentes
+• Capturas/registro de prácticas en SO
+• Esquema de red + glosario
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MÓDULO 2 -->
+      <div class="card p-3 mb-3 module" data-module>
+        <div class="d-flex justify-content-between align-items-start gap-2">
+          <div class="w-100">
+            <div class="fw-bold" contenteditable="true" data-mkey="nombre">Pensamiento Computacional</div>
+            <div class="small-help" contenteditable="true" data-mkey="ra">
+              RA: Resolver problemas mediante descomposición, patrones, flujogramas y pseudocódigo, verificando con casos de prueba.
+            </div>
+          </div>
+          <div class="d-flex gap-2 no-print">
+            <button class="btn btn-sm btn-outline-primary" onclick="duplicateModule(this)">Duplicar</button>
+            <button class="btn btn-sm btn-outline-danger" onclick="deleteModule(this)">Eliminar</button>
+          </div>
+        </div>
+        <hr class="my-2">
+        <div class="row g-3">
+          <div class="col-md-4">
+            <div class="fw-semibold">Contenidos</div>
+            <div class="editor" contenteditable="true" data-mkey="contenidos">
+• Descomposición y patrones
+• Algoritmos y estructuras básicas
+• Flujogramas y pseudocódigo
+• Pruebas de casos (entrada/salida)
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="fw-semibold">Actividades</div>
+            <div class="editor" contenteditable="true" data-mkey="actividades">
+• Retos diarios (5–10 min) de lógica
+• Flujograma en draw.io / papel
+• Pseudocódigo en PSeInt / papel
+• Validación con tabla entrada/salida
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="fw-semibold">Evidencias</div>
+            <div class="editor" contenteditable="true" data-mkey="evidencias">
+• Flujograma validado
+• Pseudocódigo estructurado
+• Tabla de casos de prueba
+• Bitácora de errores y correcciones
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MÓDULO 3 -->
+      <div class="card p-3 mb-3 module" data-module>
+        <div class="d-flex justify-content-between align-items-start gap-2">
+          <div class="w-100">
+            <div class="fw-bold" contenteditable="true" data-mkey="nombre">Ética, Legislación y Ciudadanía Digital</div>
+            <div class="small-help" contenteditable="true" data-mkey="ra">
+              RA: Aplicar principios éticos y normas básicas de seguridad, privacidad y propiedad intelectual en entornos digitales.
+            </div>
+          </div>
+          <div class="d-flex gap-2 no-print">
+            <button class="btn btn-sm btn-outline-primary" onclick="duplicateModule(this)">Duplicar</button>
+            <button class="btn btn-sm btn-outline-danger" onclick="deleteModule(this)">Eliminar</button>
+          </div>
+        </div>
+        <hr class="my-2">
+        <div class="row g-3">
+          <div class="col-md-4">
+            <div class="fw-semibold">Contenidos</div>
+            <div class="editor" contenteditable="true" data-mkey="contenidos">
+• Ética digital y dilemas
+• Privacidad y datos personales
+• Propiedad intelectual y plagio
+• Netiqueta y riesgos digitales
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="fw-semibold">Actividades</div>
+            <div class="editor" contenteditable="true" data-mkey="actividades">
+• Análisis de casos (ciberacoso, phishing, suplantación)
+• Taller de contraseñas seguras
+• Debate guiado + acuerdos del curso
+• Checklist de seguridad personal
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="fw-semibold">Evidencias</div>
+            <div class="editor" contenteditable="true" data-mkey="evidencias">
+• Informe corto del caso
+• Código de conducta digital del curso
+• Checklist de seguridad
+• Participación (rúbrica)
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MÓDULO 4 -->
+      <div class="card p-3 mb-3 module" data-module>
+        <div class="d-flex justify-content-between align-items-start gap-2">
+          <div class="w-100">
+            <div class="fw-bold" contenteditable="true" data-mkey="nombre">Programación Estructurada</div>
+            <div class="small-help" contenteditable="true" data-mkey="ra">
+              RA: Codificar soluciones básicas usando secuencias, condicionales y ciclos, documentando el código y validando con pruebas.
+            </div>
+          </div>
+          <div class="d-flex gap-2 no-print">
+            <button class="btn btn-sm btn-outline-primary" onclick="duplicateModule(this)">Duplicar</button>
+            <button class="btn btn-sm btn-outline-danger" onclick="deleteModule(this)">Eliminar</button>
+          </div>
+        </div>
+        <hr class="my-2">
+        <div class="row g-3">
+          <div class="col-md-4">
+            <div class="fw-semibold">Contenidos</div>
+            <div class="editor" contenteditable="true" data-mkey="contenidos">
+• Entrada / Proceso / Salida
+• Tipos de datos y operadores
+• Condicionales (if/else)
+• Ciclos (for/while) y validación
+• Documentación (comentarios y buenas prácticas)
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="fw-semibold">Actividades</div>
+            <div class="editor" contenteditable="true" data-mkey="actividades">
+• Programas de cálculo y validación
+• Problemas con if/else y ciclos
+• Mini-labs (menú por consola)
+• Casos con tabla de pruebas
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="fw-semibold">Evidencias</div>
+            <div class="editor" contenteditable="true" data-mkey="evidencias">
+• Repositorio/archivo de ejercicios
+• Programa funcional con casos de prueba
+• Código comentado
+• Rúbrica de mini-lab
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="d-flex flex-wrap gap-2">
+      <button class="btn btn-outline-primary btn-sm" onclick="addModule('modulesSemanal')">+ Agregar módulo</button>
+    </div>
+  </div>
+
+  <div class="card p-4 mb-4">
+    <h4>7. Evaluación (porcentajes)</h4>
+    <div class="table-responsive">
+      <table class="table table-bordered align-middle" data-table="semanal_eval">
+        <thead class="table-light">
+          <tr>
+            <th>Componente</th>
+            <th>Porcentaje</th>
+            <th>Instrumentos sugeridos</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td contenteditable="true">Prácticas de laboratorio</td>
+            <td contenteditable="true">40%</td>
+            <td contenteditable="true">Lista de cotejo, rúbrica de práctica, bitácora.</td>
+          </tr>
+          <tr>
+            <td contenteditable="true">Proyectos (ABP)</td>
+            <td contenteditable="true">30%</td>
+            <td contenteditable="true">Rúbrica de proyecto, producto funcional, exposición.</td>
+          </tr>
+          <tr>
+            <td contenteditable="true">Evaluaciones cortas</td>
+            <td contenteditable="true">20%</td>
+            <td contenteditable="true">Quiz, prueba práctica, resolución de casos.</td>
+          </tr>
+          <tr>
+            <td contenteditable="true">Actitud/participación</td>
+            <td contenteditable="true">10%</td>
+            <td contenteditable="true">Observación, coevaluación, trabajo en equipo.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+      <button class="btn btn-outline-primary btn-sm" onclick="addRow('semanal_eval')">+ Fila</button>
+      <button class="btn btn-outline-danger btn-sm" onclick="removeLastRow('semanal_eval')">- Quitar última</button>
+    </div>
+  </div>
+
+  <div class="card p-4 mb-4">
+    <h4>8. Trabajo autónomo (en casa)</h4>
+    <div class="editor mb-3" contenteditable="true" data-key="autonomo_intro">
+      Para 1ro de Bachillerato Técnico se recomienda 45–60 minutos diarios de trabajo autónomo,
+      enfocado en práctica y refuerzo. Se evita tarea mecánica; se prioriza evidencia.
+    </div>
+    <div class="table-responsive">
+      <table class="table table-bordered align-middle" data-table="autonomo">
+        <thead class="table-light">
+          <tr>
+            <th>Día</th>
+            <th>Tiempo</th>
+            <th>Actividad autónoma sugerida</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td contenteditable="true">Lunes</td>
+            <td contenteditable="true">45–60 min</td>
+            <td contenteditable="true">Repaso TIC + glosario + reto lógico (10 min).</td>
+          </tr>
+          <tr>
+            <td contenteditable="true">Martes</td>
+            <td contenteditable="true">45–60 min</td>
+            <td contenteditable="true">2 ejercicios de condicionales + 1 de ciclos.</td>
+          </tr>
+          <tr>
+            <td contenteditable="true">Miércoles</td>
+            <td contenteditable="true">45–60 min</td>
+            <td contenteditable="true">Caso de ciudadanía digital + checklist de seguridad.</td>
+          </tr>
+          <tr>
+            <td contenteditable="true">Jueves</td>
+            <td contenteditable="true">45–60 min</td>
+            <td contenteditable="true">Flujograma + pseudocódigo de un problema.</td>
+          </tr>
+          <tr>
+            <td contenteditable="true">Viernes</td>
+            <td contenteditable="true">30–45 min</td>
+            <td contenteditable="true">Documentar mini-proyecto + preparar entrega.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+      <button class="btn btn-outline-primary btn-sm" onclick="addRow('autonomo')">+ Fila</button>
+      <button class="btn btn-outline-danger btn-sm" onclick="removeLastRow('autonomo')">- Quitar última</button>
+    </div>
+  </div>
+
+  <div class="card p-4 mb-4">
+    <h4>9. Proyecto integrador semanal (modelo)</h4>
+    <div class="editor" contenteditable="true" data-key="proyecto_semanal">
+      Proyecto semanal: “Sistema básico de control de estudiantes (consola)”.
+      Incluye: algoritmo, pseudocódigo, programa funcional, casos de prueba y documentación básica.
+    </div>
+  </div>
+
+</section>
+
+<!-- ===================================================== -->
+<!-- ================== QUIMESTRAL Q1 ==================== -->
+<!-- ===================================================== -->
+<section id="q1" class="planificacion d-none">
+
+  <div class="card p-4 mb-4">
+    <h2 contenteditable="true" data-key="titulo">PLANIFICACIÓN QUIMESTRAL – Q1</h2>
+    <p contenteditable="true" data-key="subtitulo">Bachillerato Técnico – Desarrollo de Software | Región Costa</p>
+
+    <h4 class="mt-3">1. Fundamentación del Q1</h4>
+    <div class="editor" contenteditable="true" data-key="fund_q1">
+      El Primer Quimestre construye las bases técnicas y cognitivas del estudiante: comprensión del entorno TIC, pensamiento lógico,
+      resolución de problemas y programación estructurada inicial. Se consolidan hábitos de trabajo técnico (evidencia, documentación,
+      buenas prácticas) y se integran metodologías activas (ABP/STEAM) para conectar el aprendizaje con contextos reales.
+    </div>
+
+    <h4 class="mt-3">2. Unidades de competencia (Q1)</h4>
+    <div class="editor" contenteditable="true" data-key="uc_q1">
+      • UC1: Fundamentos de las TIC (evolución TIC, hardware/software, sistemas operativos, redes básicas).<br>
+      • UC2: Pensamiento computacional (lógica, algoritmos, flujogramas, pseudocódigo, casos de prueba).<br>
+      • UC3: Ética y ciudadanía digital (privacidad, datos, propiedad intelectual, netiqueta, riesgos).<br>
+      • UC4: Programación estructurada (secuencias, condicionales, ciclos, documentación básica).
+    </div>
+
+    <h4 class="mt-3">3. Distribución temporal (10 semanas)</h4>
+    <div class="editor" contenteditable="true" data-key="dist_q1">
+      Semanas 1–2: UC1 • Semanas 3–4: UC2 • Semana 5: UC3 • Semanas 6–8: UC4 • Semanas 9–10: Proyecto integrador.
+    </div>
+  </div>
+
+  <div class="card p-4 mb-4">
+    <h4>4. Tabla quimestral Q1 (10 semanas)</h4>
+    <div class="table-responsive">
+      <table class="table table-bordered align-middle" data-table="tabla_q1">
+        <thead class="table-light">
+          <tr>
+            <th>Semana</th>
+            <th>Unidad</th>
+            <th>Contenidos</th>
+            <th>Actividades clave</th>
+            <th>Evidencia</th>
+            <th>Evaluación</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td contenteditable="true">1</td>
+            <td contenteditable="true">UC1</td>
+            <td contenteditable="true">Evolución de las TIC, impacto social</td>
+            <td contenteditable="true">Línea de tiempo + discusión guiada</td>
+            <td contenteditable="true">Mapa conceptual</td>
+            <td contenteditable="true">Lista de cotejo</td>
+          </tr>
+          <tr>
+            <td contenteditable="true">2</td>
+            <td contenteditable="true">UC1</td>
+            <td contenteditable="true">Hardware, software, sistema operativo, redes básicas</td>
+            <td contenteditable="true">Ficha técnica + práctica en SO + mapa de red</td>
+            <td contenteditable="true">Registro de práctica</td>
+            <td contenteditable="true">Práctica</td>
+          </tr>
+          <tr>
+            <td contenteditable="true">3</td>
+            <td contenteditable="true">UC2</td>
+            <td contenteditable="true">Lógica proposicional, conjuntos, razonamiento</td>
+            <td contenteditable="true">Ejercicios + tablas de verdad + retos</td>
+            <td contenteditable="true">Ejercicios resueltos</td>
+            <td contenteditable="true">Quiz</td>
+          </tr>
+          <tr>
+            <td contenteditable="true">4</td>
+            <td contenteditable="true">UC2</td>
+            <td contenteditable="true">Algoritmos, flujogramas, pseudocódigo</td>
+            <td contenteditable="true">Diseño en draw.io + PSeInt + casos de prueba</td>
+            <td contenteditable="true">Algoritmo validado</td>
+            <td contenteditable="true">Rúbrica</td>
+          </tr>
+          <tr>
+            <td contenteditable="true">5</td>
+            <td contenteditable="true">UC3</td>
+            <td contenteditable="true">Ética digital, privacidad, propiedad intelectual</td>
+            <td contenteditable="true">Casos reales + checklist de seguridad + acuerdos</td>
+            <td contenteditable="true">Informe corto</td>
+            <td contenteditable="true">Rúbrica</td>
+          </tr>
+          <tr>
+            <td contenteditable="true">6</td>
+            <td contenteditable="true">UC4</td>
+            <td contenteditable="true">Entrada/Proceso/Salida, tipos de datos</td>
+            <td contenteditable="true">Programas simples + validación</td>
+            <td contenteditable="true">Código funcional</td>
+            <td contenteditable="true">Práctica</td>
+          </tr>
+          <tr>
+            <td contenteditable="true">7</td>
+            <td contenteditable="true">UC4</td>
+            <td contenteditable="true">Condicionales (if/else) y casos</td>
+            <td contenteditable="true">Problemas guiados + tabla entrada/salida</td>
+            <td contenteditable="true">Código comentado</td>
+            <td contenteditable="true">Práctica</td>
+          </tr>
+          <tr>
+            <td contenteditable="true">8</td>
+            <td contenteditable="true">UC4</td>
+            <td contenteditable="true">Ciclos (for/while), menús por consola</td>
+            <td contenteditable="true">Mini-lab + pruebas + documentación</td>
+            <td contenteditable="true">Mini-lab</td>
+            <td contenteditable="true">Rúbrica</td>
+          </tr>
+          <tr>
+            <td contenteditable="true">9</td>
+            <td contenteditable="true">Integrador</td>
+            <td contenteditable="true">Diseño del proyecto Q1</td>
+            <td contenteditable="true">Análisis + algoritmo + pseudocódigo</td>
+            <td contenteditable="true">Documento de diseño</td>
+            <td contenteditable="true">Avance</td>
+          </tr>
+          <tr>
+            <td contenteditable="true">10</td>
+            <td contenteditable="true">Integrador</td>
+            <td contenteditable="true">Implementación y presentación</td>
+            <td contenteditable="true">Programación + pruebas + exposición</td>
+            <td contenteditable="true">Proyecto funcional</td>
+            <td contenteditable="true">Proyecto</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+      <button class="btn btn-outline-primary btn-sm" onclick="addRow('tabla_q1')">+ Fila</button>
+      <button class="btn btn-outline-danger btn-sm" onclick="removeLastRow('tabla_q1')">- Quitar última</button>
+    </div>
+  </div>
+
+  <div class="card p-4 mb-4">
+    <h4>5. Evaluación del Q1</h4>
+    <div class="editor" contenteditable="true" data-key="eval_q1">
+      Se aplica evaluación continua y formativa: prácticas 40%, proyectos 30%, evaluaciones cortas 20%,
+      actitud/participación 10%. Se promueve evidencia y retroalimentación.
+    </div>
+  </div>
+
+  <div class="card p-4 mb-4">
+    <h4>6. Proyecto integrador Q1</h4>
+    <div class="editor" contenteditable="true" data-key="proj_q1">
+      Proyecto Q1: “Sistema básico de gestión de estudiantes (consola)”.
+      Incluye: análisis del problema, algoritmo, pseudocódigo, programa funcional, casos de prueba y documentación.
+    </div>
+  </div>
+
+</section>
+
+<!-- ===================================================== -->
+<!-- ================== QUIMESTRAL Q2 ==================== -->
+<!-- ===================================================== -->
+<section id="q2" class="planificacion d-none">
+
+  <div class="card p-4 mb-4">
+    <h2 contenteditable="true" data-key="titulo">PLANIFICACIÓN QUIMESTRAL – Q2</h2>
+    <p contenteditable="true" data-key="subtitulo">Bachillerato Técnico – Desarrollo de Software | Región Costa</p>
+
+    <h4 class="mt-3">1. Fundamentación del Q2</h4>
+    <div class="editor" contenteditable="true" data-key="fund_q2">
+      El Segundo Quimestre consolida las competencias técnicas del estudiante, fortaleciendo la autonomía en programación,
+      mejorando la calidad del código (modularidad, validaciones) e introduciendo la gestión de datos (bases de datos).
+      Se trabaja con proyectos integradores que simulan necesidades reales, reforzando documentación y exposición.
+    </div>
+
+    <h4 class="mt-3">2. Unidades de competencia (Q2)</h4>
+    <div class="editor" contenteditable="true" data-key="uc_q2">
+      • UC4: Programación estructurada (profundización: funciones, modularidad, validaciones).<br>
+      • UC5: Bases de datos (conceptos, ER, tablas, SQL básico, CRUD).<br>
+      • UC6: Integración (proyecto, pruebas, documentación y presentación).
+    </div>
+
+    <h4 class="mt-3">3. Distribución temporal</h4>
+    <div class="editor" contenteditable="true" data-key="dist_q2">
+      Semanas 1–3: Programación avanzada • Semanas 4–6: Bases de datos • Semanas 7–10: Proyecto integrador y pruebas.
+    </div>
+  </div>
+
+  <div class="card p-4 mb-4">
+    <h4>4. Tabla quimestral Q2 (10 semanas)</h4>
+    <div class="table-responsive">
+      <table class="table table-bordered align-middle" data-table="tabla_q2">
+        <thead class="table-light">
+          <tr>
+            <th>Semana</th>
+            <th>Unidad</th>
+            <th>Contenidos</th>
+            <th>Actividades clave</th>
+            <th>Evidencia</th>
+            <th>Evaluación</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td contenteditable="true">1</td>
+            <td contenteditable="true">UC4</td>
+            <td contenteditable="true">Funciones y modularidad</td>
+            <td contenteditable="true">Programas modulares + buenas prácticas</td>
+            <td contenteditable="true">Código modular</td>
+            <td contenteditable="true">Práctica</td>
+          </tr>
+          <tr>
+            <td contenteditable="true">2</td>
+            <td contenteditable="true">UC4</td>
+            <td contenteditable="true">Validaciones y manejo de errores</td>
+            <td contenteditable="true">Casos de prueba + control de errores</td>
+            <td contenteditable="true">Bitácora de pruebas</td>
+            <td contenteditable="true">Rúbrica</td>
+          </tr>
+          <tr>
+            <td contenteditable="true">3</td>
+            <td contenteditable="true">UC4</td>
+            <td contenteditable="true">Refactorización y documentación</td>
+            <td contenteditable="true">Optimizar código + comentarios + README</td>
+            <td contenteditable="true">Código optimizado</td>
+            <td contenteditable="true">Práctica</td>
+          </tr>
+          <tr>
+            <td contenteditable="true">4</td>
+            <td contenteditable="true">UC5</td>
+            <td contenteditable="true">Conceptos de BD + Modelo ER</td>
+            <td contenteditable="true">Modelado ER + normalización básica</td>
+            <td contenteditable="true">Diagrama ER</td>
+            <td contenteditable="true">Rúbrica</td>
+          </tr>
+          <tr>
+            <td contenteditable="true">5</td>
+            <td contenteditable="true">UC5</td>
+            <td contenteditable="true">Tablas, registros, SQL básico</td>
+            <td contenteditable="true">CREATE/INSERT/SELECT + consultas</td>
+            <td contenteditable="true">Scripts SQL</td>
+            <td contenteditable="true">Práctica</td>
+          </tr>
+          <tr>
+            <td contenteditable="true">6</td>
+            <td contenteditable="true">UC5</td>
+            <td contenteditable="true">CRUD (SQL) + validaciones</td>
+            <td contenteditable="true">CRUD completo sobre una tabla</td>
+            <td contenteditable="true">CRUD funcional</td>
+            <td contenteditable="true">Rúbrica</td>
+          </tr>
+          <tr>
+            <td contenteditable="true">7</td>
+            <td contenteditable="true">UC6</td>
+            <td contenteditable="true">Análisis del proyecto integrador</td>
+            <td contenteditable="true">Requerimientos + diseño + roles</td>
+            <td contenteditable="true">Documento de análisis</td>
+            <td contenteditable="true">Avance</td>
+          </tr>
+          <tr>
+            <td contenteditable="true">8</td>
+            <td contenteditable="true">UC6</td>
+            <td contenteditable="true">Desarrollo del proyecto</td>
+            <td contenteditable="true">Implementación por módulos</td>
+            <td contenteditable="true">Prototipo</td>
+            <td contenteditable="true">Avance</td>
+          </tr>
+          <tr>
+            <td contenteditable="true">9</td>
+            <td contenteditable="true">UC6</td>
+            <td contenteditable="true">Pruebas y correcciones</td>
+            <td contenteditable="true">Testing + checklist + corrección</td>
+            <td contenteditable="true">Informe de pruebas</td>
+            <td contenteditable="true">Práctica</td>
+          </tr>
+          <tr>
+            <td contenteditable="true">10</td>
+            <td contenteditable="true">UC6</td>
+            <td contenteditable="true">Presentación final</td>
+            <td contenteditable="true">Exposición + demostración + documentación</td>
+            <td contenteditable="true">Proyecto final</td>
+            <td contenteditable="true">Proyecto</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+      <button class="btn btn-outline-primary btn-sm" onclick="addRow('tabla_q2')">+ Fila</button>
+      <button class="btn btn-outline-danger btn-sm" onclick="removeLastRow('tabla_q2')">- Quitar última</button>
+    </div>
+  </div>
+
+  <div class="card p-4 mb-4">
+    <h4>5. Evaluación del Q2</h4>
+    <div class="editor" contenteditable="true" data-key="eval_q2">
+      Se mantiene evaluación continua: prácticas 40%, proyectos 30%, evaluaciones 20% y participación 10%.
+      La evidencia principal del quimestre será el proyecto integrador con documentación y pruebas.
+    </div>
+  </div>
+
+  <div class="card p-4 mb-4">
+    <h4>6. Proyecto integrador Q2</h4>
+    <div class="editor" contenteditable="true" data-key="proj_q2">
+      Proyecto Q2: “Sistema de gestión académica básica (CRUD)”.
+      Incluye: base de datos, aplicación CRUD, validaciones, documentación técnica, pruebas y presentación.
+    </div>
+  </div>
+
+</section>
+
+<!-- ACCIONES GENERALES -->
+<div class="d-flex flex-wrap gap-2 mb-5">
+  <button class="btn btn-primary" onclick="guardar()">💾 Guardar (vista actual)</button>
+  <button class="btn btn-danger" onclick="resetear()">♻ Restablecer (vista actual)</button>
+</div>
+
+<div class="small-help">
+  Consejo: Puedes trabajar con otras personas exportando el JSON y compartiéndolo por WhatsApp/Drive.
+  En otra computadora se importa y se continúa.
+</div>
+
+</div>
+
+<script src="js/app.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
